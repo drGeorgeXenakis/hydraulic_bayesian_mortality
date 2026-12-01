@@ -17,6 +17,8 @@ module mortality_tools
     use_observations,lambda0_median,lambda0_logsd,k_median,k_logsd, &
     nq,q_values,q_prior,np50,p50_offsets,p50_prior
 contains
+
+  !! ----------------------------------------------------------------------------------------- !!
   subroutine commas(line)
     character(*), intent(inout) :: line
     integer :: j
@@ -25,6 +27,7 @@ contains
     end do
   end subroutine commas
 
+  !! ----------------------------------------------------------------------------------------- !!
   subroutine init_rng()
     integer :: n,j
     integer, allocatable :: seeds(:)
@@ -37,6 +40,7 @@ contains
     deallocate(seeds)
   end subroutine init_rng
 
+  !! ----------------------------------------------------------------------------------------- !!
   real(dp) function normal_draw()
     real(dp) :: u,v
     call random_number(u)
@@ -44,6 +48,7 @@ contains
     normal_draw=sqrt(-2._dp*log(max(u,tiny(1._dp))))*cos(6.283185307179586_dp*v)
   end function normal_draw
 
+  !! ----------------------------------------------------------------------------------------- !!
   integer function category(prob,n)
     integer, intent(in) :: n
     real(dp), intent(in) :: prob(n)
@@ -61,6 +66,7 @@ contains
     end do
   end function category
 
+  !! ----------------------------------------------------------------------------------------- !!
   real(dp) function death_probability(haz)
     real(dp), intent(in) :: haz
     if(haz<1.e-5_dp) then
@@ -79,6 +85,7 @@ contains
     end if
   end function log_death
 
+  !! ----------------------------------------------------------------------------------------- !!
   ! Sort values and weights together, then report discrete weighted quantiles.
   recursive subroutine sort_pairs(a,w,left,right)
     real(dp), intent(inout) :: a(:),w(:)
@@ -106,6 +113,7 @@ contains
     if(i<right) call sort_pairs(a,w,i,right)
   end subroutine sort_pairs
 
+  !! ----------------------------------------------------------------------------------------- !!
   subroutine summary(values,weights,mean,lo,median,hi)
     real(dp), intent(in) :: values(:),weights(:)
     real(dp), intent(out) :: mean,lo,median,hi
@@ -137,7 +145,13 @@ contains
       end if
     end do
   end subroutine summary
+  !! ----------------------------------------------------------------------------------------- !!
+  
 end module mortality_tools
+
+!! ========================================================================================= !!
+!! ================================= START THE PROGRAM ===================================== !!
+!! ========================================================================================= !!
 
 program hydraulic_mortality
   use mortality_tools
@@ -423,4 +437,6 @@ program hydraulic_mortality
   end do
   close(14);close(15)
   write(*,'(A)') 'Finished: '//trim(inference)//'. See diagnostics.txt and risk_timeseries.csv.'
+
+
 end program hydraulic_mortality

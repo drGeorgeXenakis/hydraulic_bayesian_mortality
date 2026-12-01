@@ -3,19 +3,21 @@
  exposure_mode=1,
  psi_scale=1.0,
  loss_threshold=0.5,
- n_particles=2000,
- seed_value=271828,
- use_observations=.false.,
+ n_particles=100000,!4000,
+ seed_value=457243475,!271828,
+ use_observations=.true.,
 
 ! Lognormal priors: medians in DAY^-1; SDs on natural-log scale.
  lambda0_median=0.0001,
  lambda0_logsd=1.5,
  k_median=0.05,
  k_logsd=1.0,
+
  ! Categorical prior on exposure exponent q (dimensionless).
  nq=3,
  q_values=1.0,2.0,3.0,
  q_prior=0.3333333333,0.3333333333,0.3333333334,
+
  ! P50 = hydraulic parameters.nml p50 + offset (MPa).
  ! Same P50 is used in embolism and mortality; other hydraulic traits fixed.
  np50=3,
